@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { AppProviders } from '@/components/layout';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -18,7 +19,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body className="font-sans antialiased bg-[var(--bg-primary)] text-[var(--text-primary)]">
-        {children}
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   );
