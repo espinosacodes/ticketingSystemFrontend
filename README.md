@@ -2,6 +2,17 @@
 
 Aplicación web frontend construida con **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Axios** y **Zustand** para consumir la API REST de **CineReserva (NestJS)**.
 
+## Live deployment
+
+| What | URL |
+|---|---|
+| Frontend (Cloudflare Workers) | https://cinereserva-web.santiagoespinosagiraldo1.workers.dev |
+| API (Cloudflare Containers) | https://cinereserva-api.santiagoespinosagiraldo1.workers.dev/api |
+| Swagger | https://cinereserva-api.santiagoespinosagiraldo1.workers.dev/api |
+| Backend repo | https://github.com/AlejandroMurillo1/TicketingSystem |
+
+Production demo accounts use the same emails as the local seed, with non-default passwords shared privately by the team.
+
 ## Requisitos previos
 
 - **Node.js** 22+
