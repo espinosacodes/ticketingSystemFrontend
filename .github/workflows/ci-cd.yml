@@ -39,7 +39,7 @@ jobs:
 
       - name: Production build
         env:
-          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL || 'https://cinereserva-api.valance.workers.dev/api' }}
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL || 'https://cinereserva-api.santiagoespinosagiraldo1.workers.dev/api' }}
         run: pnpm build
 
   e2e:
@@ -65,7 +65,7 @@ jobs:
 
       - name: Run Playwright E2E suite
         env:
-          NEXT_PUBLIC_API_URL: https://cinereserva-api.valance.workers.dev/api
+          NEXT_PUBLIC_API_URL: https://cinereserva-api.santiagoespinosagiraldo1.workers.dev/api
         run: pnpm test:e2e
 
       - uses: actions/upload-artifact@v4
