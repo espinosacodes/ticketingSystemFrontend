@@ -6,7 +6,7 @@ Aplicación web frontend construida con **Next.js 16 (App Router)**, **React 19*
 
 - **Node.js** 22+
 - **pnpm** 10+
-- Backend de CineReserva en ejecución local (`http://localhost:3000/api`) o apuntando a producción (`https://cinereserva-api.valance.workers.dev/api`).
+- Backend de CineReserva en ejecución local (`http://localhost:3000/api`) o apuntando a producción (`https://cinereserva-api.santiagoespinosagiraldo1.workers.dev/api`).
 
 ## Instalación y ejecución local
 
@@ -18,7 +18,7 @@ pnpm dev
 
 La aplicación estará disponible en **http://localhost:3001**.
 
-> Para apuntar a la API desplegada en Cloudflare, cambia `NEXT_PUBLIC_API_URL` en `.env.local` a `https://cinereserva-api.valance.workers.dev/api`.
+> Para apuntar a la API desplegada en Cloudflare, cambia `NEXT_PUBLIC_API_URL` en `.env.local` a `https://cinereserva-api.santiagoespinosagiraldo1.workers.dev/api`.
 
 ## Cuentas de prueba (creadas por el seed del backend)
 
@@ -51,6 +51,20 @@ pnpm lint        # ESLint (Next.js + React 19)
 pnpm test        # Pruebas unitarias (Vitest + Testing Library)
 pnpm test:e2e    # Pruebas End-to-End (Playwright)
 pnpm build       # Build de producción
+```
+
+## Production (Cloudflare Workers)
+
+- Frontend: https://cinereserva-web.santiagoespinosagiraldo1.workers.dev
+- API: https://cinereserva-api.santiagoespinosagiraldo1.workers.dev/api
+
+The app runs as its own Worker (`cinereserva-web`) through [OpenNext](https://opennext.js.org/cloudflare).
+`NEXT_PUBLIC_API_URL` is inlined at build time from `.env.production`; override it in the shell if the API moves.
+
+```bash
+pnpm exec wrangler login   # account set in wrangler.jsonc
+pnpm preview               # OpenNext build + local Worker
+pnpm deploy                # OpenNext build + deploy to Cloudflare
 ```
 
 ## Despliegue y CI/CD
