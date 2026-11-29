@@ -25,7 +25,7 @@ test.describe('Catalog, Booking & Counter Check-in', () => {
       createdAt: new Date().toISOString(),
     };
 
-    await page.route('**/api/movies*', async (route) => {
+    await page.route('**/api/movies**', async (route) => {
       const url = route.request().url();
       if (url.includes(movie.id)) {
         return route.fulfill({
@@ -41,7 +41,7 @@ test.describe('Catalog, Booking & Counter Check-in', () => {
       });
     });
 
-    await page.route('**/api/showtimes*', async (route) => {
+    await page.route('**/api/showtimes**', async (route) => {
       return route.fulfill({ status: 200, contentType: 'application/json', body: '[]' });
     });
 
@@ -108,7 +108,7 @@ test.describe('Catalog, Booking & Counter Check-in', () => {
     await page.getByLabel(/código único de boleta/i).fill(ticketCode);
     await page.getByRole('button', { name: /validar ingreso/i }).click();
 
-    await expect(page.getByText('ACCESO PERMITIDO')).toBeVisible();
-    await expect(page.getByText('Asiento A4')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'ACCESO PERMITIDO' })).toBeVisible();
+    await expect(page.getByText('Asiento A4', { exact: true })).toBeVisible();
   });
 });
