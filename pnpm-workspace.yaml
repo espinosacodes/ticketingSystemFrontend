@@ -1,2 +1,5 @@
 allowBuilds:
   esbuild: true
+  workerd: true
+# Match the CI pnpm policy: skip packages published less than a day ago
+minimumReleaseAge: 1440
